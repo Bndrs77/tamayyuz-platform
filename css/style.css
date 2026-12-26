@@ -55,3 +55,6 @@ dialog{border:0;border-radius:18px;padding:18px;width:min(480px,calc(100% - 24px
 @media (prefers-reduced-motion:reduce){.prog u{animation:none}}
 @media print{body{background:#fff;padding:0}header,#nav,#cls,.np,#toast,dialog{display:none!important}.sheet:not(:last-child){page-break-after:always}main{padding:0;max-width:none}.sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4 landscape;margin:8mm}}
 .pdfw .lgs th,.pdfw .lgs td{padding:5px 3px}.pdfw .sheet{border:0}
+.tk{border:2px solid #22c55e!important;box-shadow:0 0 0 1px #22c55e55,0 0 11px 2px #22c55e99!important;border-radius:10px}.row>.nm.tk{padding:5px 9px}.nm .tkb,.tkb{display:inline-block!important;background:#15803d;color:#fff!important;border-radius:9px;padding:1px 8px;font-size:11px!important;font-weight:700;margin-top:2px;white-space:nowrap}
+.gt .nm.tk{position:sticky}.tkn{display:flex;align-items:center;gap:8px;margin:0 0 10px}.tkd{width:14px;height:14px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px 3px #22c55e99;flex:none}
+@media (prefers-reduced-motion:no-preference){.tkd{animation:gl 1.8s ease-in-out infinite}@keyframes gl{50%{box-shadow:0 0 3px 1px #22c55e66}}}
