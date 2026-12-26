@@ -25,3 +25,4 @@ input[type=text],textarea{padding:8px;border:1px solid var(--bd);border-radius:8
 .bk th:first-child,.bk td:first-child{position:sticky;right:0;background:var(--card);z-index:1;white-space:normal;min-width:120px;max-width:170px;border-left:1px solid var(--bd)}
 .bk table{min-width:0}.bk th{white-space:normal;min-width:96px}.bk input[type=number]{font-size:16px;padding:7px 4px}.fl{margin-bottom:8px;font-size:16px!important}.sm{color:var(--tx)}.st select{font:inherit;font-size:13px;padding:5px;border-radius:6px;background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
 :focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.bk .up{background:#15803d;color:#fff;font-weight:700;padding:3px 12px;border-radius:12px}.bk .abs{color:var(--mut);font-size:13px;white-space:normal}.bk .wait{color:var(--mut);font-size:12px;white-space:normal}
