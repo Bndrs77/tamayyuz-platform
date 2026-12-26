@@ -7,7 +7,7 @@ const $=q=>document.querySelector(q),save=()=>changed();
 const keys=p=>p?[0,1,2,3,4].map(i=>p+'_'+i):['pr'],mx=k=>k=='pr'||k=='1_t'?20:k=='1_x'?5:MAX[+k.split('_')[1]];
 function total(s,p){let t=0;for(const k of keys(p)){const v=s.g[k];if(v==null)return null;t+=v}return Math.round(t*100)/100}
 /* التحسين يُضاف إلى درجة اختبار الفترة ولا يتجاوز 20. «لم يدخل الاختبار» لا تظهر إلا في فصل رُصد له تحسين */
-const imp=s=>{const b=s.g['1_t'],x=s.g['1_x'];if(x==null)return S.some(o=>o.cls==s.cls&&o.g['1_x']!=null)?{t:(b==null?'':b+' — ')+'لم يدخل الاختبار',c:'abs'}:{t:b==null?'—':b,c:''};if(b==null)return{t:'+'+x+' (تنقص درجة الفترة)',c:'wait'};const f=Math.min(20,Math.round((b+x)*100)/100);return{t:f,c:f>b?'up':''}};
+const imp=s=>{const b=s.g['1_t'],x=s.g['1_x'];if(x==null)return b!==20&&S.some(o=>o.cls==s.cls&&o.g['1_x']!=null)?{t:(b==null?'':b+' — ')+'لم يدخل الاختبار',c:'abs'}:{t:b==null?'—':b,c:''};if(b==null)return{t:'+'+x+' (تنقص درجة الفترة)',c:'wait'};const f=Math.min(20,Math.round((b+x)*100)/100);return{t:f,c:f>b?'up':''}};
 const impH=s=>(o=>`<span class="${o.c}">${esc(o.t)}</span>`)(imp(s));
 const lv=t=>LV.find(l=>t>=l[0]);
 const badge=t=>t==null?'<span class="bd">غير مكتمل</span>':(l=>`<span class="bd" style="background:var(${l[3]})">${l[1]}${l[2]?' ('+l[2]+')':''}</span>`)(lv(t));
