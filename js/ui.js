@@ -114,7 +114,8 @@ function rm(){const R=[];for(const p of [1,2])V().forEach(s=>{const t=total(s,p)
 return `<p class="note">يظهر هنا كل طالب مجموعه أقل من 71 بعد اكتمال درجات الفترة، والأقل درجة أولاً.</p><div class="cols">${R.map(({s,p,t,w})=>`<div class="card"><div class="line"><span><b>${esc(s.name)}</b><small>الفترة ${PN(p)}، المجموع ${t}</small></span>${badge(t)}</div><p>بند الضعف: <b>${NM[w]}</b>. الأولوية: <b>${t<50?'عاجلة':t<58?'عالية':'متوسطة'}</b>.</p><p class="note">${ACT[w]}</p></div>`).join('')||'<div class="card empty"><p>لا توجد حالات في هذا الفصل حالياً.</p></div>'}</div>`}
 
 /* ===== القائمة ===== */
-function theme(t){if(t=='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;pset('tmz-theme',t)}
+const TH0=document.documentElement.dataset.theme;
+function theme(t){if(t=='auto'){if(TH0)document.documentElement.dataset.theme=TH0;else delete document.documentElement.dataset.theme}else document.documentElement.dataset.theme=t;pset('tmz-theme',t)}
 function menu(){const th=pget('tmz-theme')||'auto',d=$('#menu'),inp=(k,l)=>`<label>${l}<input type="text" value="${esc(gs(k))}" onchange="setS('${k}',this.value);render()"></label>`;
 d.innerHTML=`<div class="bh"><h2>الإعدادات</h2><button class="btn gh" onclick="$('#menu').close()">إغلاق</button></div><div class="mlist"><button class="btn" onclick="$('#menu').close();saveNow()">${window.LOCAL?'حفظ العمل':'حفظ ومزامنة الآن'}</button><button class="btn gh" onclick="$('#menu').close();bkp()">تنزيل نسخة احتياطية</button><label class="btn gh">استعادة نسخة<input type="file" accept=".json" hidden onchange="$('#menu').close();rst(this)"></label></div>
 <h3>المظهر</h3><div class="seg">${[['auto','تلقائي'],['light','فاتح'],['dark','داكن']].map(t=>`<button class="${t[0]==th?'on':''}" onclick="theme('${t[0]}');menu()">${t[1]}</button>`).join('')}</div>

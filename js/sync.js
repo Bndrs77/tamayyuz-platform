@@ -78,6 +78,6 @@ live();const ok=await sync(true);if(UID===u.id&&!had){render();if(!ok)toast('ت�
 let rtT=null;function live(){dead();const me=UID,on=event=>({event,schema:'public',table:'students',filter:'owner=eq.'+me}),fn=e=>{const r=e.new&&fromRow(e.new);if(UID!==me||r&&BASE[r.id]&&same(BASE[r.id],toRow(r)))return;clearTimeout(rtT);rtT=setTimeout(()=>sync(true),900)};
 CH=SB.channel('students-'+me).on('postgres_changes',on('INSERT'),fn).on('postgres_changes',on('UPDATE'),fn).subscribe()}
 function dead(){clearTimeout(rtT);if(CH){SB.removeChannel(CH);CH=null}}
-async function logout(){if(dirty()&&!await sync()&&dirty()&&!confirm('لديك تغييرات لم تُرفع إلى السحابة وستُفقد عند الخروج. الخروج على أي حال؟'))return;
+async function logout(){if(dirty()&&!await sync()&&dirty()&&!await ask('لديك تغييرات لم تُرفع إلى السحابة وستُفقد عند الخروج. الخروج على أي حال؟','خروج'))return;
 clearTimeout(pushT);dead();try{localStorage.removeItem(LK())}catch(e){}UID=null;S=[];SET={};BASE={};SBASE='{}';await SB.auth.signOut({scope:'local'});aMode('in')}
 SB.auth.onAuthStateChange((ev,ses)=>setTimeout(()=>{if(ev=='PASSWORD_RECOVERY'){recov=true;aMode('np')}else if(recov)return;else if(ses&&ses.user)enter(ses.user);else if(ev=='SIGNED_OUT'&&UID){cache();dead();UID=null;S=[];SET={};aMode('in','انتهت الجلسة. سجّل الدخول من جديد.')}else if(!UID)authView()},0));
