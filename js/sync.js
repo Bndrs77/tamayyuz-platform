@@ -7,7 +7,7 @@ const stab=x=>Array.isArray(x)?'['+x.map(stab).join(',')+']':x&&typeof x=='objec
 const same=(a,b)=>stab(a)===stab(b);
 const isId=x=>typeof x=='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
 function newId(){if(crypto.randomUUID)return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return h.replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-')}
-const ALLK=['pr','1_t','1_x',...keys(1),...keys(2)];
+const ALLK=['pr','1_t','1_x','1_r','2_r',...keys(1),...keys(2)];
 /* تنظيف أي بيانات قادمة من ملف أو من السحابة قبل عرضها */
 function cleanPlan(p){if(!p||typeof p!='object'||!Array.isArray(p.m)||!Array.isArray(p.a))return null;const q={m:ASP.map((_,i)=>p.m[i]?1:0),a:PRC.map((_,i)=>p.a[i]?1:0),obs:Number.isInteger(p.obs)&&p.obs>=0&&p.obs<OBS.length?p.obs:-1};for(const k in PLANK)q[k]=String(p[k]??'').slice(0,500);if(Number.isInteger(p.w)&&NM[p.w])q.w=p.w;if(p.e)q.e=1;return q}
 const cleanEv=a=>(Array.isArray(a)?a:[]).filter(e=>e&&typeof e.u=='string'&&/^[\w-]{4,40}$/.test(e.u)&&EV.some(v=>v[0]==e.k)&&(e.p==1||e.p==2)&&isFinite(e.d)&&Number.isInteger(e.at)).slice(-400).map(e=>({u:e.u,k:e.k,p:e.p,d:+e.d,at:e.at}));
