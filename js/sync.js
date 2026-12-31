@@ -70,7 +70,7 @@ else if(AM=='up'){r=await SB.auth.signUp({email:em,password:pw,options:o.redirec
 else if(AM=='fg'){r=await SB.auth.resetPasswordForEmail(em,o);if(!r.error)return aMode('in','إن كان البريد مسجّلاً فستصلك رسالة فيها رابط الاستعادة.')}
 else{r=await SB.auth.updateUser({password:pw});if(!r.error){recov=false;const{data}=await SB.auth.getSession();if(data.session)await enter(data.session.user);return}}}catch(e){r={error:e}}
 if(r.error){b.disabled=false;$('#amsg').textContent=AERR(r.error)}}
-async function enter(u){if(UID===u.id)return;UID=u.id;S=[];SET={};BASE={};SBASE='{}';undo=null;PEND=[];tab='home';
+async function enter(u){if(UID===u.id)return;UID=u.id;S=[];SET={};BASE={};SBASE='{}';undo=null;IMP=null;tab='home';
 let had=false;try{const c=JSON.parse(localStorage.getItem(LK())||'null');if(c){S=c.S.map(clean).filter(Boolean);SET=cleanSet(c.SET);BASE=c.BASE||{};SBASE=c.SBASE||'{}';had=true;renum()}}catch(e){S=[];BASE={};SBASE='{}'}
 document.body.classList.remove('out');if(had)render();else $('#main').innerHTML='<div class="card note">جارٍ تحميل بياناتك…</div>';
 live();const ok=await sync(true);if(UID===u.id&&!had){render();if(!ok)toast('تعذّر تحميل بياناتك من السحابة. ستُعاد المحاولة تلقائياً.')}}

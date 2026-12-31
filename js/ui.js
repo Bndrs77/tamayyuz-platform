@@ -14,11 +14,11 @@ $('#nav').innerHTML=GR.map(x=>`<button ${x==g?'class="on" aria-current="page"':'
 document.body.classList.toggle('home',tab=='home');const bar=$('#cls'),old=bar.dataset.c;bar.innerHTML=CL.map(c=>`<button class="chip${c==cur?' on':''}" ${c==cur?'aria-pressed="true"':''} onclick="setCls('${c}')">${c}</button>`).join('');
 if(old!=cur&&tab!='home'){bar.dataset.c=cur;mid(bar)}
 const v={home,dash,st,p1:()=>book(1),p2:()=>book(2),rm,rp,pl,lg}[tab]();
-$('#main').innerHTML=(g[2].length>1?`<div class="seg np" role="group">${g[2].map(t=>`<button class="${t[0]==tab?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('')}</div>`:'')+v;const ch=$('.chips');if(ch)mid(ch)}
+$('#main').innerHTML=(g[2].length>1?`<div class="seg np" role="group">${g[2].map(t=>`<button class="${t[0]==tab?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('')}</div>`:'')+v;const ch=$('.chips');if(ch)mid(ch);if(tab=='st')impShow()}
 function mid(bar){const on=bar.querySelector('.on');if(on){const a=bar.getBoundingClientRect(),b=on.getBoundingClientRect();bar.scrollLeft+=b.left+b.width/2-a.left-a.width/2}}
 
 /* ===== الفصول ===== */
-const EMPTY=`<div class="card empty"><h2>ابدأ بإضافة طلابك</h2><p>إن كان لديك ملف نسخة احتياطية فاستعده، أو أضف الأسماء من صفحة الطلاب.</p><div class="acts"><label class="btn">استعادة نسخة<input type="file" accept=".json" hidden onchange="rst(this)"></label><button class="btn gh" onclick="go('st')">إضافة طلاب</button></div></div>`;
+const EMPTY=`<div class="card empty"><h2>ابدأ بإضافة طلابك</h2><p>إن كان لديك ملف نسخة احتياطية فاستعده، أو أضف الأسماء من صفحة الطلاب.</p><div class="acts"><label class="btn">استعادة نسخة<input type="file" accept=".json" hidden onchange="rst(this)"></label><button class="btn gh" onclick="go('st')">رفع أو إضافة طلاب</button></div></div>`;
 const done=(T,p)=>pct(keys(p).reduce((n,k)=>n+filled(T,k),0),T.length*5);
 const pSeg=()=>`<div class="seg">${[1,2].map(p=>`<button class="${DP==p?'on':''}" onclick="DP=${p};render()">الفترة ${PN(p)}</button>`).join('')}</div>`;
 function home(){if(!S.length)return EMPTY;return pSeg()+`<div class="cgrid">${CL.map((c,n)=>{const T=S.filter(s=>s.cls==c),q=done(T,DP);return `<button class="ccard v${n%4}" onclick="setCls('${c}');go('p${DP}')" aria-label="${c}، ${T.length} طالب، اكتمل رصد ${q}%"><span class="board"><b>${c}</b><small>${T.length} طالب</small></span><span class="mini" style="--p:${q}">${q}%</span></button>`}).join('')}<button class="cadd" onclick="newCls()"><b aria-hidden="true">+</b>إضافة فصل</button></div><p class="note">النسبة هي ما اكتمل رصده من درجات الفترة ${PN(DP)}. اضغط الفصل لتبدأ الرصد.</p>`}
@@ -53,7 +53,9 @@ const wbar=p=>`<div class="wb np"><b>المجموع من 100</b><span class="kw"
 const part=(s,a)=>{const v=a.map(k=>s.g[k]).filter(v=>v!=null);return{n:v.length,t:v.length?rd(v.reduce((x,y)=>x+y,0)):null}};
 const cW=(s,p)=>{const r=part(s,keys(p).slice(0,4));return[r.t,r.n&&r.n<4?r.n+' من 4 بنود':'']};
 /* التحريري المرصود يدخل في الـ60 حتى قبل رصد الـ40 الثابتة */
-const X60=(s,p)=>s.g[p+'_4']??s.g[p+'_r']??null;
+/* الـ40 التلقائية لا تظهر في السجل والتقارير حتى يُرصد للطالب شيء في الفترة */
+const any=(s,p)=>part(s,keys(p)).n>0||s.g[p==2?'pr':'1_t']!=null;
+const X60=(s,p)=>s.g[p+'_4']??(any(s,p)?s.g[p+'_r']:null)??null;
 const run=(s,p)=>{const w=part(s,keys(p).slice(0,4)),e=X60(s,p);return w.n||e!=null?rd((w.t||0)+(e||0)):null};
 const cE=(s,p)=>{const f=s.g[p+'_4'];return f!=null?[f,'']:[s.g[p+'_r']??40,'باقي 20']};
 /* الـ20: المرصودة، أو ما زاد عن 40 إن كانت درجة الـ60 مسجلة مباشرة */
@@ -111,8 +113,7 @@ function nx(e,el){if(e.key!='Enter')return;e.preventDefault();const a=[...docume
 function flt(v){const q=nz(v).split(/\s+/).filter(Boolean);document.querySelectorAll('#main .row,#main .bk tr').forEach(r=>{const c=r.querySelector('.nm b')||r.querySelector('td');if(c){const n=nz(c.textContent);r.hidden=!q.every(w=>n.includes(w))}})}
 
 /* ===== الطلاب ===== */
-function st(){const L=V();return `<div class="cols"><details class="card" ${L.length?'':'open'}><summary>إضافة طلاب بالكتابة</summary><p class="note">اكتب اسم كل طالب في سطر.</p><textarea id="nm" rows="4" aria-label="أسماء الطلاب"></textarea><button class="btn" onclick="addS()">إضافة إلى ${esc(cur)}</button></details>
-<details class="card"><summary>استيراد من Excel</summary><p class="note">عمود الأسماء عنوانه «الاسم». إن وُجد عمود «الفصل» (مثل: رابع 3) يُوزَّع الطلاب على فصولهم، وإلا يُضافون إلى ${esc(cur)}.</p><input type="file" accept=".xlsx,.xls,.csv" aria-label="ملف Excel" onchange="impX(this)"><div id="imp"></div></details></div>
+function st(){const L=V();return `<div class="card upl"><div><h3>رفع الطلاب من ملف</h3><p class="note">ملف Excel فيه أسماء المدرسة أو جزء منها، ويتوزع الطلاب على فصولهم تلقائياً. يحتاج عمود «اسم الطالب»، ومعه «الصف» و«الفصل» (أو فصل مثل: رابع 3).</p></div><div class="acts"><label class="btn">رفع الطلاب<input type="file" accept=".xlsx,.xls,.csv" hidden onchange="impX(this)"></label><button class="btn gh" onclick="impTpl()">تنزيل نموذج</button></div><div id="imp" role="status"></div></div><details class="card" ${L.length?'':'open'}><summary>إضافة طلاب بالكتابة إلى ${esc(cur)}</summary><p class="note">اكتب اسم كل طالب في سطر.</p><textarea id="nm" rows="4" aria-label="أسماء الطلاب"></textarea><button class="btn" onclick="addS()">إضافة إلى ${esc(cur)}</button></details>
 <div class="card"><div class="bh"><h3>طلاب ${esc(cur)} <small>${L.length}</small></h3></div>${SF}<div class="rows">${L.map((s,n)=>`<div class="row"><span class="nm">${n+1}. <b>${esc(s.name)}</b></span><span class="ctl st"><select aria-label="فصل ${esc(s.name)}" onchange="mvS(${s.i},this.value)">${CL.map(c=>`<option ${c==s.cls?'selected':''}>${c}</option>`).join('')}</select><button class="tx" onclick="rnS(${s.i})">تعديل</button><button class="tx dl" onclick="delS(${s.i})">حذف</button></span></div>`).join('')||'<p class="note">لا يوجد طلاب في هذا الفصل.</p>'}</div></div>`}
 
 /* ===== الفاقد ===== */
